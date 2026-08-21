@@ -14,8 +14,8 @@ const FinderSection = ({
   error,
 }: IProps) => {
   return (
-    <section className="px-4 py-16">
-      <div className="mx-auto max-w-5xl rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+    <section className="px-4">
+      <div className="container-custom rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <div className="mb-8">
           <p className="mb-2 text-sm font-medium uppercase tracking-wider text-indigo-600">
             Vin decoder

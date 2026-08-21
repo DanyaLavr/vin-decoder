@@ -20,7 +20,7 @@ const HistorySection = ({ history, handleHistoryClick }: IProps) => {
     };
   }, []);
   return (
-    <section className="px-4 py-10">
+    <section className="px-4 pt-10">
       {history && history.length > 0 ? (
         <div className="container--custom rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
           <div className="mb-6">

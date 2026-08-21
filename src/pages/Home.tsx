@@ -4,53 +4,21 @@ import FinderSection from "../sections/FinderSection";
 import HistorySection from "../sections/HistorySection";
 import type { IHistory, IVehicleResult } from "../types";
 import VehicleSection from "../sections/VehicleSection";
-
-const VIN_LENGTH = 17;
+import fethcer from "../fethcer";
 
 const Home = () => {
   const [vehicle, setVehicle] = useState<IVehicleResult[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [history, setHistory] = useState<IHistory[]>([]);
   const [error, setError] = useState<string | null>(null);
+
   const updateHistory = (vin: string) => {
-    setHistory((prev) => [{ vin, id: uuid() }, ...prev.slice(0, 2)]);
+    setHistory((prev) => {
+      const filtered = prev.filter((item) => item.vin !== vin);
+
+      return [{ vin, id: uuid() }, ...filtered].slice(0, 3);
+    });
   };
-  const fetchVehicleWithVin = async (
-    vin: string,
-  ): Promise<IVehicleResult[] | null> => {
-    if (vin.length > VIN_LENGTH) {
-      setError(`VIN занадто довгий, має містити ${VIN_LENGTH} символів`);
-      return null;
-    }
-    if (vin.length < VIN_LENGTH) {
-      setError(`VIN занадто короткий, має містити ${VIN_LENGTH} символів`);
-      return null;
-    }
-
-    try {
-      const res = await fetch(
-        `https://vpic.nhtsa.dot.gov/api/vehicles/decodevin/${vin}?format=json`,
-      );
-
-      if (!res.ok) {
-        throw new Error("Помилка NHTSA API");
-      }
-      const data = await res.json();
-      const results = data.Results;
-      return results.filter(
-        (elem: IVehicleResult) =>
-          elem?.Variable !== "Error Code" && elem?.Variable !== "Error Text",
-      );
-    } catch (e) {
-      setError("Не вдалося отримати дані");
-
-      //! Нужен класс под ошибку и закинуть в стейт
-      console.error(e);
-      return null;
-    } finally {
-    }
-  };
-
   const handleVihecleFetch = async (vin: string) => {
     if (isLoading) {
       return null;
@@ -58,7 +26,7 @@ const Home = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const vehicle = await fetchVehicleWithVin(vin);
+      const vehicle = await fethcer({ mode: "vehicle", vin });
       if (!vehicle) {
         throw new Error("Авто не було знайдено");
       }
@@ -66,11 +34,11 @@ const Home = () => {
       updateHistory(vin);
       return vehicle;
     } catch (e) {
-      setError("Не вдалося отримати дані");
-
-      //! Нужен класс под ошибку и закинуть в стейт
-      console.error(e);
-      return null;
+      if (e instanceof Error) {
+        setError(e.message);
+      } else {
+        setError("Не вдалося отримати дані");
+      }
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +72,7 @@ const Home = () => {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <>
       <FinderSection
         handleSubmit={handleSubmit}
         handleChange={handleChange}
@@ -120,7 +88,7 @@ const Home = () => {
         vehicle={vehicle}
         history={history}
       />
-    </main>
+    </>
   );
 };
 

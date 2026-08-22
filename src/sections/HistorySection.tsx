@@ -48,7 +48,7 @@ const HistorySection = ({ history, handleHistoryClick }: IProps) => {
 
                 <button
                   onClick={() => handleHistoryClick(item)}
-                  className="md:hidden rounded-xl px-4 py-2 text-sm font-medium text-indigo-600 transition hover:bg-indigo-100"
+                  className=" btn--accent md:hidden"
                 >
                   {`Ще раз ->`}
                 </button>
@@ -59,7 +59,7 @@ const HistorySection = ({ history, handleHistoryClick }: IProps) => {
       ) : (
         <div className="container--custom rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
           <p className="text-lg font-medium text-slate-700">
-            История пока пуста
+            Історія поки пуста
           </p>
 
           <p className="mt-2 text-sm text-slate-400">

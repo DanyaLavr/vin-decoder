@@ -1,3 +1,4 @@
+import Loader from "../components/Loader";
 import VehicleList from "../components/VehicleList";
 import type { IHistory, IVehicleResult } from "../types";
 
@@ -10,7 +11,8 @@ const VehicleSection = ({ isLoading, history, vehicle }: IProps) => {
   return (
     <section className="px-4 pt-10 pb-16">
       <div className="container--custom">
-        {(history.length > 0 || (history.length === 0 && isLoading)) && (
+        {((history.length > 0 && vehicle.length) ||
+          (history.length === 0 && isLoading)) && (
           <div className="mb-6">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">
               інформація стосовно авто
@@ -21,7 +23,7 @@ const VehicleSection = ({ isLoading, history, vehicle }: IProps) => {
             </p>
           </div>
         )}
-        {isLoading && <p>LOADING...</p>}
+        {isLoading && <Loader />}
         {!isLoading && vehicle && vehicle.length > 0 && (
           <VehicleList vehicle={vehicle} />
         )}

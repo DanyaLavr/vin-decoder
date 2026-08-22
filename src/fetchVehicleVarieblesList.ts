@@ -1,6 +1,6 @@
 import type { IVehicleVariableResult } from "./types";
 
-const MAIN_URL = "https://vpic.nhtsa.dot.gov/api/vehicles";
+const MAIN_URL = import.meta.env.VITE_MAIN_URL;
 
 const fetchVehicleVarieblesList = async (): Promise<
   IVehicleVariableResult[]

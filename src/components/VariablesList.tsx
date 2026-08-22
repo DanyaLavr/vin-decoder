@@ -6,11 +6,11 @@ interface IProps {
 }
 const VariablesList = ({ variables }: IProps) => {
   return (
-    <ul className="gap-4 md:columns-2  lg:columns-3">
+    <ul className=" md:columns-2  lg:columns-3">
       {variables.map((elem) => (
         <li
           key={elem.ID}
-          className="mb-4 break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+          className="mb-4 grid break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
         >
           <p className="cursor-pointer text-xs font-medium uppercase tracking-wide text-slate-400">
             {elem.GroupName}
@@ -28,7 +28,7 @@ const VariablesList = ({ variables }: IProps) => {
           ></div>
           <Link
             to={`/variables/${elem.ID}`}
-            className="block rounded-xl px-4 py-2 mt-4 justify-self-end text-sm font-medium text-indigo-600 transition hover:bg-indigo-100"
+            className="btn--accent mt-4"
           >{`Детальніше ->`}</Link>
         </li>
       ))}

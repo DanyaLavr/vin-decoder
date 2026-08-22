@@ -1,7 +1,7 @@
 import type { IVehicleResult } from "./types";
 
-const VIN_LENGTH = 17;
-const MAIN_URL = "https://vpic.nhtsa.dot.gov/api/vehicles";
+const VIN_LENGTH = Number(import.meta.env.VITE_VIN_LENGTH);
+const MAIN_URL = import.meta.env.VITE_MAIN_URL;
 
 const fetchVehicleWithVin = async (vin: string) => {
   if (vin.length > VIN_LENGTH) {

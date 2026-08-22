@@ -1,5 +1,5 @@
 import { v4 as uuid } from "uuid";
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import FinderSection from "../sections/FinderSection";
 import HistorySection from "../sections/HistorySection";
 import type { IHistory, IVehicleResult } from "../types";
@@ -70,7 +70,24 @@ const Home = () => {
     await handleVihecleFetch(vin);
     setHistory((prev) => prev.filter((elem) => elem.id !== id));
   };
-
+  useEffect(() => {
+    if (history.length)
+      localStorage.setItem("history", JSON.stringify(history));
+  }, [history]);
+  useEffect(() => {
+    const data = localStorage.getItem("history");
+    if (!data) {
+      return;
+    }
+    try {
+      const history = JSON.parse(data);
+      if (history && history.length) {
+        setHistory(history);
+      }
+    } catch {
+      localStorage.removeItem("history");
+    }
+  }, [setHistory]);
   return (
     <>
       <FinderSection

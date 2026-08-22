@@ -19,3 +19,8 @@ export interface IVehicleVariableResult {
   ID: number;
   Name: string;
 }
+export interface IVehicleVariableInformationResult {
+  ElementName: string;
+  Id: string;
+  Name: string;
+}

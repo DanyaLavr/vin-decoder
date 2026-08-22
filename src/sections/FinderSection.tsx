@@ -1,6 +1,7 @@
 import type { SubmitEvent } from "react";
 
-const VIN_LENGTH = 17;
+const VIN_LENGTH = Number(import.meta.env.VITE_VIN_LENGTH);
+
 interface IProps {
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => Promise<void>;
   handleChange: () => void;

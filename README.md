@@ -4,9 +4,8 @@
 
 ## 🔗 Розгорнутий застосунок
 
-[Відкрити VIN Decoder](https://YOUR-DEPLOYED-APP-URL.com)
+[Відкрити VIN Decoder](https://vin-decoder-five-lemon.vercel.app/)
 
-> Замініть `https://YOUR-DEPLOYED-APP-URL.com` на фактичне посилання на розгорнутий застосунок.
 
 ## 📋 Функціонал
 

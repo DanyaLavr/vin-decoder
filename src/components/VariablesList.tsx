@@ -10,7 +10,7 @@ const VariablesList = ({ variables }: IProps) => {
       {variables.map((elem) => (
         <li
           key={elem.ID}
-          className="mb-4 break-inside-avoid grid break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+          className="mb-4 inline-block w-full break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
         >
           <p className="cursor-pointer text-xs font-medium uppercase tracking-wide text-slate-400">
             {elem.GroupName}

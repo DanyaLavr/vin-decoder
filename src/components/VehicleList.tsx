@@ -5,13 +5,13 @@ interface IProps {
 }
 const VehicleList = ({ vehicle }: IProps) => {
   return (
-    <ul className="columns-2 lg:columns-3">
+    <ul className=" md:columns-2 lg:columns-3">
       {vehicle
         .filter((elem) => elem.Value)
         .map((elem) => (
           <li
             key={elem.VariableId}
-            className="mb-4 break-inside-avoid grid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+            className="mb-4 break-inside-avoid inline-block w-full rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
           >
             <Link
               to={`/variables/${elem.VariableId}`}

@@ -8,7 +8,7 @@ const VariableList = ({ data }: IProps) => {
       {data.map((elem) => (
         <li
           key={elem.Id}
-          className="mb-4 break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+          className="mb-4 inline-block w-full break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
         >
           <p className="break-words font-medium text-slate-900">{elem.Name}</p>
         </li>

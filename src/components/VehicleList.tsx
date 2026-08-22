@@ -19,7 +19,7 @@ const VehicleList = ({ vehicle }: IProps) => {
             >
               {elem.Variable}
             </Link>
-            //! wrap-break-words - не работает, Tailwind врет
+
             <p className="mt-2 break-words font-medium text-slate-900">
               {elem.Value}
             </p>

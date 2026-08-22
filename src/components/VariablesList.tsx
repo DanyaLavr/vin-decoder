@@ -28,7 +28,7 @@ const VariablesList = ({ variables }: IProps) => {
           ></div>
           <Link
             to={`/variables/${elem.ID}`}
-            className="btn--accent mt-4"
+            className="btn--accent mt-4 ml-auto block"
           >{`Детальніше ->`}</Link>
         </li>
       ))}

@@ -25,7 +25,7 @@ const VehicleList = ({ vehicle }: IProps) => {
             </p>
             <Link
               to={`/variables/${elem.VariableId}`}
-              className="btn--accent mt-4 md:hidden"
+              className="btn--accent mt-1 md:mt-4 ml-auto block lg:hidden"
             >{`Варіанти ->`}</Link>
           </li>
         ))}

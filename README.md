@@ -1,75 +1,161 @@
-# React + TypeScript + Vite
+# VIN Decoder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Вебзастосунок для декодування VIN-номерів автомобілів за допомогою **NHTSA Vehicle Product Information Catalog (vPIC) API**.
 
-Currently, two official plugins are available:
+## 🔗 Розгорнутий застосунок
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Відкрити VIN Decoder](https://YOUR-DEPLOYED-APP-URL.com)
 
-## React Compiler
+> Замініть `https://YOUR-DEPLOYED-APP-URL.com` на фактичне посилання на розгорнутий застосунок.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📋 Функціонал
 
-## Expanding the ESLint configuration
+Застосунок дозволяє:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- вводити VIN-номер автомобіля;
+- перевіряти коректну довжину VIN;
+- отримувати інформацію про автомобіль через NHTSA API;
+- відображати отримані характеристики автомобіля;
+- переглядати список доступних змінних VIN;
+- переглядати можливі значення окремої змінної;
+- переходити між сторінками через React Router;
+- зберігати історію останніх перевірених VIN у `localStorage`;
+- повторно запускати перевірку VIN з історії;
+- відображати стани завантаження та помилки;
+- адаптувати інтерфейс під різні розміри екрана.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Історія перевірок містить до **3 останніх VIN-номерів**. Якщо один VIN перевіряється повторно, він переміщується на початок списку.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Технології
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- React
+- TypeScript
+- Vite
+- React Router
+- TanStack React Query
+- Tailwind CSS
+- UUID
+- NHTSA vPIC API
 
+## 🚀 Локальний запуск
+
+### 1. Клонування репозиторію
+
+```bash
+git clone https://github.com/DanyaLavr/vin-decoder.git
+cd vin-decoder
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Встановлення залежностей
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm install
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
+### 3. Налаштування змінних середовища
+
+У корені проєкту створіть файл `.env`:
+
+```env
+VITE_VIN_LENGTH=17
+VITE_MAIN_URL=https://vpic.nhtsa.dot.gov/api/vehicles
+```
+
+`VITE_VIN_LENGTH` визначає допустиму довжину VIN.
+
+`VITE_MAIN_URL` містить базову адресу NHTSA vPIC API.
+
+### 4. Запуск у режимі розробки
+
+```bash
+npm run dev
+```
+
+Після запуску Vite надасть адресу локального сервера, зазвичай:
+
+```text
+http://localhost:5173
+```
+
+Відкрийте її у браузері.
+
+## 🏗️ Production build
+
+Для створення production-версії:
+
+```bash
+npm run build
+```
+
+Для локального перегляду production-збірки:
+
+```bash
+npm run preview
+```
+
+## 📁 Структура проєкту
+
+```text
+src/
+├── components/        # Повторно використовувані компоненти
+├── pages/             # Сторінки застосунку
+├── sections/          # Основні секції сторінок
+├── fetchVehicleWithVin.ts
+├── fetchVehicleVarieblesList.ts
+├── fetchVehicleVatiable.ts
+├── fethcer.ts         # Єдина точка виклику API
+├── types.ts           # TypeScript типи
+├── App.tsx
+├── main.tsx
+└── index.css
+```
+
+## 🔌 API
+
+Для отримання інформації використовується **NHTSA vPIC API**.
+
+Застосунок використовує API для:
+
+1. декодування VIN;
+2. отримання списку доступних змінних транспортного засобу;
+3. отримання можливих значень окремої змінної.
+
+## 💾 Збереження історії
+
+Історія перевірок зберігається у браузері за допомогою `localStorage`.
+
+Застосунок зберігає:
+
+```json
+[
   {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+    "vin": "JN1AZ4EH7DM430111",
+    "id": "unique-id"
+  }
+]
+```
 
+Після повторного відкриття сторінки збережена історія відновлюється з `localStorage`.
+
+## 📱 Адаптивність
+
+Інтерфейс адаптований для мобільних та desktop-пристроїв за допомогою Tailwind CSS.
+
+На мобільних пристроях для повторної перевірки VIN використовується окрема кнопка, а на desktop перевірку можна запустити натисканням на елемент історії.
+
+## 📄 Доступні сторінки
+
+| URL                      | Опис                                         |
+| ------------------------ | -------------------------------------------- |
+| `/`                      | Пошук автомобіля за VIN та історія перевірок |
+| `/variables`             | Список доступних змінних                     |
+| `/variables/:variableId` | Значення конкретної змінної                  |
+
+## 📜 Доступні команди
+
+```bash
+npm run dev      # запуск development-сервера
+npm run build    # production-збірка
+npm run preview  # перегляд production-збірки
+npm run lint     # перевірка ESLint
 ```

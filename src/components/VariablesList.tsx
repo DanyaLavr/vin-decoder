@@ -19,7 +19,7 @@ const VariablesList = ({ variables }: IProps) => {
             {elem.Name}
           </h4>
           <div
-            className="mt-2 wrap-break-words font-medium text-slate-900"
+            className="mt-2 break-words font-medium text-slate-900"
             //* Так можно вставить html разметку или обычный текст
             //* Но текст вставляется без тега :((
             dangerouslySetInnerHTML={{

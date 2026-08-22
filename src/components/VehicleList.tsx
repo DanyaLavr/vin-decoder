@@ -11,7 +11,7 @@ const VehicleList = ({ vehicle }: IProps) => {
         .map((elem) => (
           <li
             key={elem.VariableId}
-            className="mb-4 grid break-inside-avoid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+            className="mb-4 grid rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
           >
             <Link
               to={`/variables/${elem.VariableId}`}
@@ -19,8 +19,8 @@ const VehicleList = ({ vehicle }: IProps) => {
             >
               {elem.Variable}
             </Link>
-
-            <p className="mt-2 wrap-break-words font-medium text-slate-900">
+            //! wrap-break-words - не работает, Tailwind врет
+            <p className="mt-2 break-words font-medium text-slate-900">
               {elem.Value}
             </p>
             <Link
